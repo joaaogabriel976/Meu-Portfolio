@@ -246,6 +246,7 @@
                 margin-top: 20px;
             }
 
+
             @media (max-width: 900px) {
                 .conteudo {
                     flex-direction: column-reverse;
@@ -279,7 +280,7 @@
                 }
 
                 .cards { scroll-snap-align: center; }
-                
+
                 .clone { display: none; }
             }
 
