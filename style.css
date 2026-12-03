@@ -1,311 +1,635 @@
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-
-            body {
-                background-color: rgb(14, 14, 14);
-                color: rgb(216, 216, 216);
-                display: block;
-                justify-content: center;
-                align-items: center;
-                min-width: 0;
-                padding: 20px;
-
-            }
-
-            .conteudo {
-                min-height: 100vh;
-                max-width: 1400px;
-                width: 100%;
-                margin: 0 auto;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 200px;
-            }
-
-            .coluna-texto {
-                flex: 2;
-            }
-
-            .coluna-texto h1 {
-                font-family: 'Montserrat' ;
-                font-weight: 700;
-                font-size: clamp(40px, 7vw, 70px);
-                line-height: 1.1;
-                margin-bottom: 8px;
-            }
-
-            .coluna-texto p {
-                font-family: 'Montserrat', sans-serif;
-                font-size: clamp(18px, 2.5vw, 24px);
-                line-height: 1.6;
-                margin-top: 25px;
-                max-width: 600px;
-            }
-
-            @property --ang {
-                syntax: "<angle>";
-                initial-value: 0deg;
-                inherits: false;
-            }
-
-            .btn {
-                background-color: rgb(255, 255, 255);
-                font-family: 'Montserrat';
-                display: inline-block;
-                cursor: pointer;
-                border-radius: 20px;
-                padding: 10px 30px;
-                position: relative;
-                margin-top: 10px;
-                border: none;
-                
-            }
-
-            .btnt-primario {
-                color: rgb(26, 26, 26);
-                font-weight: 100;
-                font-size: 30px;
-            }
-
-            
-            .btn::before,
-            .btn::after {
-                content: "";
-                position: absolute;
-                inset: -3px;
-                border-radius: 23px;
-                background: conic-gradient(from var(--ang), red, orange, yellow, lime, cyan, blue, magenta, red);
-                z-index: -1;
-                opacity: 0;
-                transition: opacity 0.3s;
-            }
-
-            .btn::after {
-                filter: blur(20px);
-            }
-
-            .btn:hover::before,
-            .btn:hover::after {
-                opacity: 1;
-                animation: rot 3s linear infinite;
-            }
-
-            @keyframes rot {
-                to { --ang: 360deg; }
-            }
-
-            /* Imagem na direita */
-
-            .coluna-imagem {
-                flex: 1;
-                display: flex;
-                justify-content: center;
-                align-items: flex-end;
-                position: relative;
-                left: 0;
-                height: auto;
-                pointer-events: none;
-                user-select: none;
-                -webkit-user-drag: none;
-            }
-
-            .projetos {
-                padding: 40px;
-                align-items: center;
-            }
-
-            .projetos h2 {
-                font-family: 'Montserrat';
-                font-size: 40px;
-                text-align: center;
-                margin-bottom: 30px;
-            }
-
-            .carrossel-wrap {
-                position: relative;
-            }
-
-            .carrossel {
-                overflow: hidden;
-                padding: 30px 0;
-                mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            }
-
-            .Trilho {
-                display: flex;
-                gap: 30px;
-                padding-right: 30px;
-                width: max-content;
-                will-change: transform;
-            }
-
-            .seta {
-                position: absolute;
-                top: 50%;
-                transform: translate(-50%);
-                z-index: 5;
-                width: 50px;
-                height: 50px;
-                border: none;
-                border-radius: 50%;
-                background: rgba(3, 3, 3, 0.527);
-                color: white;
-                font-size: 28px;
-                cursor: pointer;
-                transition: background 0.2s;
-            }
-
-            .seta:hover { background: rgba(rgb(41, 41, 41), 0.3); }
-            .seta-esq { left: 20px; }
-            .seta-dir { right: 20px;}
-
-            .cards {
-                width: clamp(280px, 85vw, 1000px);
-                height: auto;
-                border-radius: 50px;
-                gap: 20px;
-                flex-shrink: 0;
-                transition: transform 0.3s ease;
-            }
-
-            .cards:hover {
-                transform: scale(1.1);
-                z-index: 2;
-            }
-
-            .cards img{
-                width: 100%;
-                height: auto;
-                object-fit: cover;
-                aspect-ratio: 16 / 9;
-                display: block;
-                border-radius: 20px;
-                pointer-events: none;
-                user-select: none;
-                -webkit-user-drag: none;
-            }
-
-            .cards h3 {
-                font-family: 'Montserrat';
-                font-size: 24px;
-                margin-top: 15px;
-            }
-
-            .cards p {
-                font-family: 'Montserrat';
-                font-size: 16px;
-                margin-top: 6px;
-            }
-
-            .habilidades {
-                padding: 40px;
-            }
-
-            .habilidades h2 {
-                font-family: 'Montserrat', Bold;
-                font-size: 30px;
-                text-align: center;
-                margin-bottom: 40px;
-            }
-
-            .grade-hab {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 30px;
-                max-width: 1100px;
-                margin: 0 auto;
-            }
-
-            .habilidade {
-                display: flex;
-                align-items: center;
-                text-align: center;
-                flex-direction: column;
-                gap: 12px;
-            }
-
-            .habilidade img {
-                width: clamp(60px, 12vw, 200px);
-                height: auto;
-                -webkit-user-drag: none;
-                user-select: none;
-                -webkit-user-select: none;
-                -moz-user-select: none;
-                -ms-user-select: none;
-            }
-
-            .habilidade span {
-                font-family: 'Montserrat';
-                font-size: 20px;
-                text-align: center;
-                margin-top: 20px;
-            }
+/* ==========================================================
+   style.css: Portfólio do João
+   Blocos: base, menu, início, botão Contratar, chuva,
+   projetos, habilidades, contato, rodapé e responsivo
+   ========================================================== */
 
 
-            @media (max-width: 900px) {
-                .conteudo {
-                    flex-direction: column-reverse;
-                    text-align: center;
-                    gap: 30px;
-                    padding: 40px 0;
-                }
+/* ===== BASE ===== */
 
-                .coluna-texto p {
-                    margin-left: auto;
-                    margin-right: auto;
-                }
+/* Variáveis: mudo a cor ou a fonte aqui e vale para o site inteiro */
+:root {
+    --fundo: rgb(8, 8, 8);
+    --texto: rgb(216, 216, 216);
+    --texto-suave: rgb(170, 170, 170);
+    --fonte: 'Montserrat', sans-serif;      /* sans-serif é a reserva se a Montserrat não carregar */
+    --cores-arco: red, orange, yellow, lime, cyan, blue, magenta;   /* cores das bordas e sublinhados */
+}
 
-                .coluna-imagem img {
-                    max-height: 550px;
-                    width: auto;
-                }
+/* Reset: tira as margens e paddings padrão do navegador.
+   border-box faz padding e borda entrarem na largura declarada,
+   assim a conta de tamanhos fica previsível */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-                .seta { display: none; }
+/* Os links do menu rolam suavemente até a seção */
+html {
+    scroll-behavior: smooth;
+}
 
-                .carrossel {
-                    overflow-x: auto;
-                    scroll-snap-type: x mandatory;
-                    scrollbar-width: none;
-                }
+/* Ao rolar até uma seção, para 90px antes dela,
+   para o menu fixo não cobrir o título */
+section[id] {
+    scroll-margin-top: 90px;
+}
 
-                .carrossel::-webkit-scrollbar { display: none; }
+/* Garante que o atributo hidden sempre esconde,
+   mesmo em elementos que tenham display definido */
+[hidden] {
+    display: none !important;
+}
 
-                .Trilho {
-                    padding: 0 20px;
-                }
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte);
+    padding: 20px;
+}
 
-                .cards { scroll-snap-align: center; }
+/* Botões e campos de formulário não herdam a fonte sozinhos,
+   então mando herdar a do body */
+button, input, select, textarea {
+    font-family: inherit;
+}
 
-                .clone { display: none; }
-            }
 
-            @media (max-width: 600px) {
-                body { padding: 10px;}
+/* ===== MENU ===== */
 
-                .projetos,
-                .habilidades {padding: 30px 10px;}
+/* sticky: o header gruda no topo quando a página rola.
+   z-index 100 deixa o menu acima dos cards (2) e das setas (5),
+   e abaixo da chuva (200) */
+header {
+    position: sticky;
+    top: 15px;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+}
 
-                .projetos h2,
-                .habilidades h2 {font-size: 30px;}
+/* Formato de pílula (border-radius alto) com vidro fosco (backdrop-filter) */
+.menu {
+    display: flex;
+    gap: 35px;
+    padding: 14px 35px;
+    border-radius: 999px;
+    background: rgba(20, 20, 20, 0.65);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
 
-                .btn {padding: 12px 30px;}
-                .btnt-primario {font-size: 22px;}
+.menu a {
+    position: relative;                 /* para o sublinhado se posicionar em relação ao link */
+    font-size: 16px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    transition: color 0.25s;
+}
 
-                .seta {
-                    width: 40px;
-                    height: 40px;
-                    font-size: 22px;
-                }
-            }
+/* Sublinhado colorido: começa com largura 0 e cresce do centro.
+   A classe .ativo é colocada pelo JavaScript na seção que está na tela */
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--cores-arco));
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
 
-            @media (hover: hover) {
-                .cards:hover {
-                transform: scale(1.05);
-                z-index: 2;
-            }
+.menu a:hover,
+.menu a.ativo {
+    color: white;
+}
+
+.menu a:hover::after,
+.menu a.ativo::after {
+    width: 100%;
+}
+
+
+/* ===== INÍCIO (apresentação) ===== */
+
+/* Flexbox: texto e imagem lado a lado.
+   min-height: 100vh faz a primeira seção ocupar a tela toda */
+.conteudo {
+    min-height: 100vh;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;                     /* centraliza na horizontal */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 200px;
+}
+
+/* flex: 2 e flex: 1 dividem o espaço em 2/3 para o texto e 1/3 para a imagem */
+.coluna-texto {
+    flex: 2;
+}
+
+/* clamp(mínimo, ideal, máximo): o tamanho cresce com a tela (7vw),
+   mas nunca passa de 70px nem fica menor que 40px */
+.coluna-texto h1 {
+    font-weight: 700;
+    font-size: clamp(40px, 7vw, 70px);
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.coluna-texto p {
+    font-size: clamp(18px, 2.5vw, 24px);
+    line-height: 1.6;
+    margin-top: 25px;
+    max-width: 600px;                   /* evita linhas compridas demais */
+}
+
+/* A imagem do avatar não recebe clique nem seleção */
+.coluna-imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+
+/* ===== BOTÃO CONTRATAR ===== */
+
+/* @property avisa o navegador que --ang é um ângulo.
+   Sem isso o CSS não consegue animar o giro do gradiente */
+@property --ang {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* O tremor fica no contêiner (.botoes) e não no botão.
+   Quando um elemento recebe transform, a ordem de empilhamento muda
+   e o gradiente colorido cobriria o branco do botão */
+.botoes {
+    width: fit-content;                 /* o contêiner tem só o tamanho do botão */
+}
+
+.botoes:hover:not(.clicked) {           /* .clicked é colocada pelo JS ao clicar, e o tremor para */
+    animation: trem 0.3s linear infinite;
+}
+
+@keyframes trem {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    20%      { transform: translate(-2px, 1px) rotate(-1deg); }
+    40%      { transform: translate(2px, -1px) rotate(1deg); }
+    60%      { transform: translate(-2px, -1px) rotate(0); }
+    80%      { transform: translate(2px, 1px) rotate(1deg); }
+}
+
+/* Respeita quem desativa animações no sistema (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+    .botoes:hover:not(.clicked) { animation: none; }
+}
+
+.btn {
+    background-color: rgb(255, 255, 255);
+    display: inline-block;
+    cursor: pointer;
+    border-radius: 20px;
+    padding: 10px 65px;
+    position: relative;                 /* referência para os pseudo-elementos da borda */
+    margin-top: 10px;
+    border: none;
+}
+
+.btnt-primario {
+    color: rgb(26, 26, 26);
+    font-weight: 100;
+    font-size: 30px;
+}
+
+/* Borda brilhante: dois pseudo-elementos ficam ATRÁS do botão (z-index -1)
+   e 3px maiores (inset: -3px), então só uma faixa de 3px aparece como borda.
+   O ::before é a borda colorida; o ::after é a mesma cor com blur, que vira o brilho.
+   Ficam invisíveis (opacity 0) até o mouse passar */
+.btn::before,
+.btn::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 23px;                /* raio do botão (20px) + espessura da borda (3px) */
+    background: conic-gradient(from var(--ang), var(--cores-arco), red);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn::after {
+    filter: blur(20px);
+}
+
+.btn:hover::before,
+.btn:hover::after {
+    opacity: 1;
+    animation: rot 3s linear infinite;
+}
+
+/* Gira o ângulo do gradiente de 0 a 360 graus */
+@keyframes rot {
+    to { --ang: 360deg; }
+}
+
+
+/* ===== CHUVA (criada pelo JavaScript ao clicar em Contratar) ===== */
+
+/* Camada que cobre a tela toda e não bloqueia cliques (pointer-events: none) */
+.chuva {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 200;                       /* acima do menu e de tudo */
+}
+
+/* Cada imagem nasce acima da tela (top: -100px).
+   A posição horizontal, o tamanho e a velocidade são sorteados pelo JS */
+.gota {
+    position: absolute;
+    top: -100px;
+    height: auto;
+    user-select: none;
+    animation: fall linear forwards;    /* forwards: fica na posição final ao terminar */
+}
+
+@keyframes fall {
+    to { transform: translateY(calc(100vh + 150px)) rotate(360deg); }
+}
+
+
+/* ===== PROJETOS (carrossel) ===== */
+
+.projetos {
+    padding: 40px;
+}
+
+.projetos h2 {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Relativo para as setas (position: absolute) se posicionarem dentro dele */
+.carrossel-wrap {
+    position: relative;
+}
+
+/* O carrossel é uma "janela": overflow hidden corta o que passa das bordas.
+   mask-image cria o fade nas laterais com qualquer cor de fundo.
+   O padding vertical dá espaço para o card crescer no hover sem ser cortado */
+.carrossel {
+    overflow: hidden;
+    padding: 30px 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* O trilho é a faixa comprida que se move (o JS aplica translateX).
+   max-content faz ele ter a largura de todos os cards juntos.
+   padding-right igual ao gap faz o loop emendar sem "pulo" */
+.trilho {
+    display: flex;
+    gap: 30px;
+    padding-right: 30px;
+    width: max-content;
+    will-change: transform;             /* avisa o navegador que vai animar, para ficar mais fluido */
+}
+
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);        /* centraliza na vertical */
+    z-index: 5;
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(3, 3, 3, 0.527);
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.seta:hover { background: rgba(41, 41, 41, 0.3); }
+.seta-esq { left: 20px; }
+.seta-dir { right: 20px; }
+
+/* flex-shrink: 0 impede o card de encolher dentro do trilho.
+   A largura se adapta à tela com clamp */
+.cards {
+    width: clamp(280px, 85vw, 1000px);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+/* O efeito de crescer só vale para quem tem mouse.
+   No celular o hover "gruda" depois do toque */
+@media (hover: hover) {
+    .cards:hover {
+        transform: scale(1.05);         /* transform é mais suave que mudar width/height */
+        z-index: 2;                     /* o card ampliado fica por cima dos vizinhos */
+    }
+}
+
+/* aspect-ratio mantém todas as imagens no mesmo formato (16:9),
+   e object-fit: cover preenche sem distorcer */
+.cards img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+    display: block;                     /* tira a folga que a imagem deixa embaixo */
+    border-radius: 20px;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.cards h3 {
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+.cards p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+
+/* ===== HABILIDADES ===== */
+
+.habilidades {
+    background-color: black;
+    border-radius: 20px;
+    padding: 40px;
+}
+
+.habilidades h2 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* flex-wrap: os ícones quebram de linha sozinhos quando não cabem */
+.grade-hab {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* column: o nome fica embaixo do ícone */
+.habilidade {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.habilidade img {
+    width: clamp(60px, 12vw, 200px);
+    height: auto;
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    pointer-events: none;
+}
+
+.habilidade span {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* ===== CONTATO (aparece ao clicar em Contratar) ===== */
+
+.contato {
+    padding: 60px 20px;
+}
+
+.contato h2 {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.contato-intro {
+    text-align: center;
+    color: rgb(150, 150, 150);
+    margin-bottom: 35px;
+}
+
+/* Formulário em coluna, centralizado e com largura máxima para ficar legível */
+#form-contato {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo label {
+    font-size: 14px;
+    color: rgb(190, 190, 190);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    font-size: 16px;
+    color: white;
+    background: rgb(20, 20, 20);
+    border: 1px solid rgb(60, 60, 60);
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo textarea {
+    resize: vertical;                   /* o usuário só estica na altura */
+}
+
+/* Foco: troco o contorno padrão por uma borda ciano com brilho leve */
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: rgb(150, 150, 150);
+    box-shadow: 0 0 0 3px rgba(190, 190, 190, 0.15);
+}
+
+/* .invalido é colocada pelo JavaScript quando a validação falha */
+.campo .invalido {
+    border-color: rgb(255, 90, 90);
+}
+
+/* min-height reserva o espaço da mensagem de erro,
+   assim o formulário não "pula" quando ela aparece */
+.erro {
+    min-height: 16px;
+    font-size: 13px;
+    color: rgb(255, 120, 120);
+}
+
+#form-contato .btn {
+    align-self: center;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+.sucesso {
+    max-width: 600px;
+    margin: 20px auto 0;
+    padding: 18px 20px;
+    border-radius: 14px;
+    text-align: center;
+    color: rgb(150, 255, 170);
+    background: rgba(60, 200, 100, 0.12);
+    border: 1px solid rgba(60, 200, 100, 0.4);
+}
+
+
+/* ===== RODAPÉ ===== */
+
+footer {
+    margin-top: 60px;
+    padding: 30px 20px 20px;
+    text-align: center;
+    position: relative;                 /* referência para a linha decorativa */
+}
+
+/* Linha fina no topo do rodapé, que some nas pontas (transparent) */
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(600px, 80%);             /* o menor entre 600px e 80% da largura */
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: translateX(-50%);
+}
+
+footer p {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: rgb(120, 120, 120);
+}
+
+.redes {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 14px;
+}
+
+.redes a {
+    font-size: 15px;
+    color: var(--texto-suave);
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+.redes a:hover {
+    color: white;
+}
+
+
+/* ===== RESPONSIVO (tablet e celular) ===== */
+
+/* Até 900px: as colunas viram uma embaixo da outra (column-reverse põe a imagem em cima).
+   O carrossel passa a rolar com o dedo, com scroll-snap para o card encaixar ao soltar.
+   O JavaScript para de animar nessa largura, e as cópias dos cards (.clone) somem */
+@media (max-width: 900px) {
+    .conteudo {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+        padding: 40px 0;
+    }
+
+    .coluna-texto p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .coluna-imagem img {
+        max-height: 550px;
+        width: auto;
+    }
+
+    .botoes {
+        margin: 0 auto;                 /* centraliza o botão */
+    }
+
+    .seta { display: none; }
+
+    .carrossel {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;          /* esconde a barra no Firefox */
+    }
+
+    .carrossel::-webkit-scrollbar {
+        display: none;                  /* esconde a barra no Chrome e Safari */
+    }
+
+    .trilho {
+        padding: 0 20px;
+    }
+
+    .cards { scroll-snap-align: center; }
+
+    .clone { display: none; }
+}
+
+/* Até 600px: tudo um pouco menor para caber no celular */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+
+    .menu { gap: 20px; padding: 12px 22px; }
+    .menu a { font-size: 14px; }
+
+    .projetos,
+    .habilidades { padding: 30px 10px; }
+
+    .projetos h2,
+    .habilidades h2 { font-size: 30px; }
+
+    .btn { padding: 12px 30px; }
+    .btnt-primario { font-size: 22px; }
+
+    .seta {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
 }
