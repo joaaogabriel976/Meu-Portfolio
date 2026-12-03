@@ -32,7 +32,7 @@ btn.addEventListener('click', () => {
 
     const intervalo = setInterval(() => {
         const gota = document.createElement('img');
-        gota.src = 'imagens/outros/taco.png';
+        gota.src = 'imagens/Outros/Taco.png';
         gota.className = 'gota';
         gota.style.left = Math.random() * 100 + 'vw';
         gota.style.width = (20 + Math.random() * 40) + 'px';
