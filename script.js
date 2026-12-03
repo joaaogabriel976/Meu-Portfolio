@@ -1,27 +1,7 @@
-/* ---------- 1. CONFIGURAÇÕES (mexa só aqui para ajustar) ---------- */
-
-const CONFIG = {
-    carrossel: {
-        velocidade: 0.8,        // px por frame (maior = mais rápido)
-        salto: 400,             // quanto cada clique na seta anda
-        larguraMobile: 900      // abaixo disso, quem rola é o dedo
-    },
-    chuva: {
-        imagem: 'imagens/outros/taco.png',
-        duracao: 5000,          // tempo criando imagens (ms)
-        intervalo: 80,          // uma imagem a cada X ms
-        tamanhoMin: 20,         // px
-        tamanhoMax: 60,         // px
-        quedaMin: 1.5,          // segundos para cair
-        quedaMax: 3
-    }
-};
-
-
-/* ---------- 2. ELEMENTOS DA PÁGINA ---------- */
+/* Elementos da página */
 
 const btn = document.getElementById('btn');
-const botoes = btn.parentElement;                 // <div class="botoes">, é ele que treme
+const botoes = btn.parentElement;
 const secaoContato = document.getElementById('contato');
 
 const wrap = document.querySelector('.carrossel-wrap');
@@ -33,61 +13,52 @@ const form = document.getElementById('form-contato');
 const sucesso = document.getElementById('sucesso');
 
 
-/* ---------- 3. BOTÃO "CONTRATAR" ---------- */
+/* Botão Contratar */
 
 let chovendo = false;
 
-function mostrarContato() {
-    secaoContato.hidden = false;                  // tira o hidden
-    secaoContato.scrollIntoView();                // rola até a seção
-}
+btn.addEventListener('click', () => {
+    botoes.classList.add('clicked');
 
-function criarGota(chuva) {
-    const { imagem, tamanhoMin, tamanhoMax, quedaMin, quedaMax } = CONFIG.chuva;
+    secaoContato.hidden = false;
+    secaoContato.scrollIntoView();
 
-    const gota = document.createElement('img');
-    gota.src = imagem;
-    gota.alt = '';
-    gota.className = 'gota';
-    gota.style.left = Math.random() * 100 + 'vw';
-    gota.style.width = (tamanhoMin + Math.random() * (tamanhoMax - tamanhoMin)) + 'px';
-    gota.style.animationDuration = (quedaMin + Math.random() * (quedaMax - quedaMin)) + 's';
-
-    chuva.appendChild(gota);
-    gota.addEventListener('animationend', () => gota.remove());   // limpa ao chegar embaixo
-}
-
-function iniciarChuva() {
-    if (chovendo) return;                         // evita chuva empilhada em cliques repetidos
+    if (chovendo) return;
     chovendo = true;
 
     const chuva = document.createElement('div');
     chuva.className = 'chuva';
     document.body.appendChild(chuva);
 
-    const criador = setInterval(() => criarGota(chuva), CONFIG.chuva.intervalo);
+    const intervalo = setInterval(() => {
+        const gota = document.createElement('img');
+        gota.src = 'imagens/outros/taco.png';
+        gota.className = 'gota';
+        gota.style.left = Math.random() * 100 + 'vw';
+        gota.style.width = (20 + Math.random() * 40) + 'px';
+        gota.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+        chuva.appendChild(gota);
+        gota.addEventListener('animationend', () => gota.remove());
+
+    }, 80);
 
     setTimeout(() => {
-        clearInterval(criador);                   // para de criar novas imagens
+        clearInterval(intervalo);
         chovendo = false;
-        setTimeout(() => chuva.remove(), 3500);   // as últimas terminam de cair
-    }, CONFIG.chuva.duracao);
-}
-
-btn.addEventListener('click', () => {
-    botoes.classList.add('clicked');              // para de tremer
-    mostrarContato();
-    iniciarChuva();
+        setTimeout(() => chuva.remove(), 3500);
+    }, 5000);
 });
 
 botoes.addEventListener('mouseleave', () => botoes.classList.remove('clicked'));
 
 
-/* ---------- 4. CARROSSEL DE PROJETOS ---------- */
+/* Carrossel de projetos */
 
-const mobile = matchMedia(`(max-width: ${CONFIG.carrossel.larguraMobile}px)`);
+const mobile = matchMedia('(max-width: 900px)');
 
-// clona todos os cards e coloca no final (para o loop não ter "pulo")
+const vel = 0.8;
+const jum = 400;
+
 [...trilho.children].forEach(card => {
     const copia = card.cloneNode(true);
     copia.classList.add('clone');
@@ -95,52 +66,52 @@ const mobile = matchMedia(`(max-width: ${CONFIG.carrossel.larguraMobile}px)`);
     trilho.appendChild(copia);
 });
 
-// mede a distância de um conjunto completo (do 1º card ao 1º clone)
-const primeiro = trilho.children[0];
-const primeiroClone = trilho.children[trilho.children.length / 2];
+const total = trilho.children.length;
+const prim = trilho.children[0];
+const primClone = trilho.children[total / 2];
 let volta = 0;
 
 function medir() {
-    volta = primeiroClone.offsetLeft - primeiro.offsetLeft;
+    volta = primClone.offsetLeft - prim.offsetLeft;
 }
 
 medir();
 addEventListener('resize', medir);
 addEventListener('load', medir);
 
-let pos = 0;          // posição atual do trilho
-let extra = 0;        // deslocamento pendente vindo das setas
-let pausado = false;
+let pos = 0;
+let extra = 0;
+let pausa = false;
 
-function animar() {
-    if (mobile.matches) {                         // no celular: sem animação, só rolagem
+function anim() {
+    if (mobile.matches) {
         trilho.style.transform = '';
-        requestAnimationFrame(animar);
+        requestAnimationFrame(anim);
         return;
     }
 
-    if (!pausado) pos += CONFIG.carrossel.velocidade;
+    if (!pausa) pos += vel;
 
-    const passo = extra * 0.1;                    // consome o deslocamento aos poucos (suave)
-    pos += passo;
-    extra -= passo;
+    const pass = extra * 0.1;
+    pos += pass;
+    extra -= pass;
 
-    if (volta > 0) pos = ((pos % volta) + volta) % volta;   // volta ao início nos dois sentidos
+    if (volta > 0) pos = ((pos % volta) + volta) % volta;
 
     trilho.style.transform = `translateX(${-pos}px)`;
-    requestAnimationFrame(animar);
+    requestAnimationFrame(anim);
 }
 
-animar();
+anim();
 
-wrap.addEventListener('mouseenter', () => pausado = true);
-wrap.addEventListener('mouseleave', () => pausado = false);
+wrap.addEventListener('mouseenter', () => pausa = true);
+wrap.addEventListener('mouseleave', () => pausa = false);
 
-document.querySelector('.seta-dir').addEventListener('click', () => extra += CONFIG.carrossel.salto);
-document.querySelector('.seta-esq').addEventListener('click', () => extra -= CONFIG.carrossel.salto);
+document.querySelector('.seta-dir').addEventListener('click', () => extra += jum);
+document.querySelector('.seta-esq').addEventListener('click', () => extra -= jum);
 
 
-/* ---------- MENU (destaca a seção atual) ---------- */
+/* Menu */
 
 const observador = new IntersectionObserver(entradas => {
     entradas.forEach(e => {
@@ -148,14 +119,15 @@ const observador = new IntersectionObserver(entradas => {
             links.forEach(l => l.classList.toggle('ativo', l.getAttribute('href') === '#' + e.target.id));
         }
     });
-}, { rootMargin: '-45% 0px -50% 0px' });          // vale a seção que cruza o meio da tela
+}, { rootMargin: '-45% 0px -50% 0px' });
 
 document.querySelectorAll('section[id]').forEach(s => observador.observe(s));
 
 
-/* ---------- FORMULÁRIO DE CONTATO ---------- */
+/* Formulário de contato */
 
-// cada campo tem uma função que devolve a mensagem de erro ('' = válido)
+// cada campo tem uma função que devolve a mensagem de erro
+
 const regras = {
     nome: v => v.trim().length >= 3 ? '' : 'Digite seu nome (mínimo 3 letras).',
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Digite um e-mail válido, como nome@exemplo.com.',
@@ -176,22 +148,20 @@ function validarCampo(id) {
 
 Object.keys(regras).forEach(id => {
     const campo = document.getElementById(id);
-    campo.addEventListener('blur', () => validarCampo(id));            // valida ao sair do campo
+    campo.addEventListener('blur', () => validarCampo(id));
     campo.addEventListener('input', () => {
-        if (campo.classList.contains('invalido')) validarCampo(id);    // o erro some ao corrigir
+        if (campo.classList.contains('invalido')) validarCampo(id);
     });
 });
 
-let timerSucesso;
-
 form.addEventListener('submit', e => {
-    e.preventDefault();                                                // não recarrega a página
+    e.preventDefault();
 
-    const resultados = Object.keys(regras).map(validarCampo);          // valida todos de uma vez
+    const resultados = Object.keys(regras).map(validarCampo);
 
     if (resultados.includes(false)) {
-        const primeiroErro = Object.keys(regras).find(id => document.getElementById(id).classList.contains('invalido'));
-        document.getElementById(primeiroErro).focus();                 // cursor no primeiro erro
+        const primeiro = Object.keys(regras).find(id => document.getElementById(id).classList.contains('invalido'));
+        document.getElementById(primeiro).focus();
         return;
     }
 
@@ -200,6 +170,5 @@ form.addEventListener('submit', e => {
     sucesso.hidden = false;
     form.reset();
 
-    clearTimeout(timerSucesso);                                        // cancela o timer anterior
-    timerSucesso = setTimeout(() => sucesso.hidden = true, 6000);
+    setTimeout(() => sucesso.hidden = true, 6000);
 });
