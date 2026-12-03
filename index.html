@@ -5,169 +5,173 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <title>João - Portfólio</title>
         <meta name="description" content="Portfólio de João: diretor criativo e desenvolvedor Roblox.">
-        
+
         <!-- Fonte para o Texto -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 
         <link rel="stylesheet" href="style.css">
 
+        <link rel="icon" href="imagens/AvatarRender_Icon.png">
     </head>
 
     <body>
         <header>
-        <nav class="menu">
-            <a href="#inicio">inicio</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#habilidades">Habilidades</a>
-        </nav>
-    </header>
-        
-    <main>
-        <section class="conteudo" id="inicio">
-            <div class="coluna-texto">
-                <h1>JOÃO</h1>
-                <p>
-                    Diretor Criativo
-                    <br>
-                    Desenvolvedor Roblox
-                    <br>
-                    Estudante Ciência da Computação
-                </p>
-
-                <div class="botoes">
-                    <button id="btn" class="btn btnt-primario">Contratar</button>
-                </div>
-            </div>
-
-
-            <div class="coluna-imagem">
-                <img src="imagens/AvatarRender_Icon.png" alt="Avatar Roblox" height="800">
-            </div>
-        </section>
-
-        <section class="projetos" id="projetos">
-            <h2>PROJETOS</h2>
-            
-        <div class="carrossel-wrap">
-            
-            <button class="seta seta-esq" aria-label="Anterior">‹</button>
-
-            <div class="carrossel">
-
-                <div class="trilho">
-
-                    <article class="cards">
-                        <img src="imagens/PTeaser_R.png" alt="Render da Laser Gun feito no Blender">
-                        <h3>Laser Gun</h3>
-                        <p>Testando desfoque no Blender</p>
-                    </article>
-
-                    <article class="cards">
-                        <img src="imagens/Projetos/RE9_RBLXRenderV3 (2).jpg" alt="Render de RE9 no Roblox feito no Blender">
-                        <h3>RE9 no Roblox</h3>
-                        <p>Feito no blender por ser fã demais</p>
-                    </article>
-
-                    <article class="cards">
-                        <img src="imagens/Projetos/print_projetoclaquete.png" alt="Modelo 3D de uma claquete feito no Blender">
-                        <h3>Claquete BR</h3>
-                        <p>Modelei Através do Blender (print real)</p>
-                    </article>
-
-                    <article class="cards">
-                        <img src="imagens/Projetos/Mine_Animation_TestV2_Photo.png">
-                        <h3>Minecraft Trailer</h3>
-                        <p>Fiz só de teste</p>
-                    </article>
-
-                    <article class="cards">
-                        <img src="imagens/Projetos/TheHuntGolden_Finished.png">
-                        <h3>Roblox - The Hunt: Mega Edition</h3>
-                        <p>Evento do Roblox em 2025</p>
-                    </article>
-                </div>
-            </div>
-
-            <button class="seta seta-dir" aria-label="Próximo">›</button>
-        </div>
-
-
-        </section>
-
-        <section class="habilidades" id="habilidades">
-            <h2>HABILIDADES</h2>
-            
-            <div class="grade-hab">
-                <div class="habilidade">
-                    <img src="imagens/Icones/Roblox_Studio_icon_2025.png">
-                    <span>Roblox Studio</span>
-                </div>
-
-                <div class="habilidade">
-                    <img src="imagens/Icones/Blender_logo_no_text.png">
-                    <span>Blender</span>
-                </div>
-
-                <div class="habilidade">
-                    <img src="imagens/Icones/Adobe_Photoshop_Lightroom_CC_logo.png">
-                    <span>Photoshop Lightroom</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <section class="contato" id="contato" hidden>
-        <h2>CONTATO</h2>
-        <p class="contato-intro">Conte um pouco sobre o seu projeto e eu respondo em breve.</p>
-
-        <form id="form-contato" novalidate>
-            <div class="campo">
-                <label for="nome">Nome</label>
-                <input type="text" id="nome" name="nome" autocomplete="name">
-                <small class="erro" id="erro-nome"></small>
-            </div>
-
-            <div class="campo">
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" autocomplete="email">
-                <small class="erro" id="erro-email"></small>
-            </div>
-
-            <div class="campo">
-                <label for="tipo">Tipo de projeto</label>
-                <select id="tipo" name="tipo">
-                    <option value="">Selecione...</option>
-                    <option value="roblox">Jogo ou script no Roblox</option>
-                    <option value="blender">Modelagem ou render no Blender</option>
-                    <option value="outro">Outro</option>
-                </select>
-                <small class="erro" id="erro-tipo"></small>
-            </div>
-
-            <div class="campo">
-                <label for="mensagem">Mensagem</label>
-                <textarea id="mensagem" name="mensagem" rows="5"></textarea>
-                <small class="erro" id="erro-mensagem"></small>
-            </div>
-
-            <button type="submit" class="btn btnt-primario">Enviar</button>
-        </form>
-
-        <p class="sucesso" id="sucesso" role="status" hidden></p>
-    </section>
-
-    <footer>
-        <nav class="redes" aria-label="Redes sociais">
-            <a href="https://github.com/seu-usuario" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://www.roblox.com/users/SEU-ID/profile" target="_blank" rel="noopener">Roblox</a>
+            <nav class="menu">
+                <a href="#inicio">inicio</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#habilidades">Habilidades</a>
             </nav>
-        <p>© 2026 João · Portfólio</p>
-    </footer>
+        </header>
 
-    <script src="script.js"></script>
+        <main>
+            <section class="conteudo" id="inicio">
+                <div class="coluna-texto">
+                    <h1>JOÃO</h1>
+                    <p>
+                        Diretor Criativo
+                        <br>
+                        Desenvolvedor Roblox
+                        <br>
+                        Estudante Ciência da Computação
+                    </p>
 
+                    <div class="botoes">
+                        <button id="btn" class="btn btnt-primario">Contratar</button>
+                    </div>
+                </div>
+
+                <div class="coluna-imagem">
+                    <img src="imagens/AvatarRender_Icon.png" alt="Avatar Roblox" height="800">
+                </div>
+            </section>
+
+            <!-- Sessão Projetos -->
+
+            <section class="projetos" id="projetos">
+                <h2>PROJETOS</h2>
+
+                <!-- Galeria de Imagens -->
+
+                <div class="carrossel-wrap">
+
+                    <button class="seta seta-esq" aria-label="Anterior">‹</button>
+
+                    <div class="carrossel">
+                        <div class="trilho">
+
+                            <article class="cards">
+                                <img src="imagens/PTeaser_R.png" alt="Render da Laser Gun feito no Blender">
+                                <h3>Laser Gun</h3>
+                                <p>Testando desfoque no Blender</p>
+                            </article>
+
+                            <article class="cards">
+                                <img src="imagens/Projetos/RE9_RBLXRender.jpg" alt="Render de RE9 no Roblox feito no Blender">
+                                <h3>RE9 no Roblox</h3>
+                                <p>Feito no blender por ser fã demais</p>
+                            </article>
+
+                            <article class="cards">
+                                <img src="imagens/Projetos/print_projetoclaquete.png" alt="Modelo 3D de uma claquete feito no Blender">
+                                <h3>Claquete BR</h3>
+                                <p>Modelei Através do Blender (print real)</p>
+                            </article>
+
+                            <article class="cards">
+                                <img src="imagens/Projetos/Mine_Animation_TestV2_Photo.png" alt="Cena de teste de animação estilo Minecraft">
+                                <h3>Minecraft Trailer</h3>
+                                <p>Fiz só de teste</p>
+                            </article>
+
+                            <article class="cards">
+                                <img src="imagens/Projetos/TheHuntGolden_Finished.png" alt="Arte do evento The Hunt: Mega Edition do Roblox">
+                                <h3>Roblox - The Hunt: Mega Edition</h3>
+                                <p>Evento do Roblox em 2025</p>
+                            </article>
+
+                        </div>
+                    </div>
+
+                    <button class="seta seta-dir" aria-label="Próximo">›</button>
+                </div>
+            </section>
+
+            <!-- Sessão Habilidades -->
+
+            <section class="habilidades" id="habilidades">
+                <h2>HABILIDADES</h2>
+
+                <div class="grade-hab">
+                    <div class="habilidade">
+                        <img src="imagens/Icones/Roblox_Studio_icon_2025.png" alt="Icone Roblox Studio">
+                        <span>Roblox Studio</span>
+                    </div>
+
+                    <div class="habilidade">
+                        <img src="imagens/Icones/Blender_logo_no_text.png" alt="Icone Blender">
+                        <span>Blender</span>
+                    </div>
+
+                    <div class="habilidade">
+                        <img src="imagens/Icones/Adobe_Photoshop_Lightroom_CC_logo.png" alt="Icone Photoshop Lightroom">
+                        <span>Photoshop Lightroom</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sessão Contato -->
+
+            <section class="contato" id="contato" hidden>
+                <h2>CONTATO</h2>
+                <p class="contato-intro">Conte um pouco sobre o seu projeto e eu respondo em breve.</p>
+
+                <form id="form-contato" novalidate>
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" autocomplete="name">
+                        <small class="erro" id="erro-nome"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" autocomplete="email">
+                        <small class="erro" id="erro-email"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tipo">Tipo de projeto</label>
+                        <select id="tipo" name="tipo">
+                            <option value="">Selecione...</option>
+                            <option value="roblox">Jogo ou script no Roblox</option>
+                            <option value="blender">Modelagem ou render no Blender</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                        <small class="erro" id="erro-tipo"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+                        <small class="erro" id="erro-mensagem"></small>
+                    </div>
+
+                    <button type="submit" class="btn btnt-primario">Enviar</button>
+                </form>
+
+                <p class="sucesso" id="sucesso" role="status" hidden></p>
+            </section>
+        </main>
+
+        <footer>
+            <nav class="redes" aria-label="Redes sociais">
+                <a href="https://github.com/joaaogabriel976" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.roblox.com/users/1922229073/profile" target="_blank" rel="noopener">Roblox</a>
+            </nav>
+            <p>© 2026 João · Portfólio</p>
+        </footer>
+
+        <script src="script.js"></script>
     </body>
 </html>
